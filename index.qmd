@@ -1,0 +1,43 @@
+---
+title: Tables
+crossref:
+  custom:
+    - kind: float
+      key: supptbl
+      latex-env: supptbl
+      reference-prefix: Table S
+      space-before-numbering: false
+      latex-list-of-description: Supplementary Table
+      caption-location: top
+---
+
+```{python}
+import pandas as pd
+from great_tables import GT
+
+# Sample data
+data = {
+    "Name": ["Alice", "Bob", "Charlie"],
+    "Age": [25, 30, 35],
+    "Score": [88, 92, 85]
+}
+
+df = pd.DataFrame(data)
+
+# Create a gt table
+table = GT(df)
+```
+
+```{python}
+#| label: tbl-ex
+#| tbl-cap: An normal table
+
+table
+```
+
+```{python}
+#| label: supptbl-ex
+#| tbl-cap: An supplementary table
+
+table
+```
